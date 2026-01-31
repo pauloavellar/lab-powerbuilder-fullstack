@@ -1,0 +1,23 @@
+{
+  "Id": "884963c1d23046c092e98e50eff8d6e5",
+  "Type": "Enum",
+  "Version": 1,
+  "DisplayName": "TemperatureState",
+  "Description": "TemperatureState",
+  "DesignVersion": "3.0.0",
+  "Fields": {
+    "AboveZero": {
+      "Id": "4a359951f56642f1a0963ad448ce0757",
+      "Value": "",
+      "DisplayName": "Above Zero",
+      "Snippets": []
+    },
+    "BelowZero": {
+      "Id": "1a6c705021314639836d195fbbcefa59",
+      "Value": "",
+      "DisplayName": "Below Zero",
+      "Snippets": []
+    }
+  },
+  "Snippets": []
+}

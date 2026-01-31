@@ -1,0 +1,531 @@
+{
+  "Id": "4641d05d628b451aacd18c6461bd7a3a",
+  "Type": "Entity",
+  "Version": 1,
+  "DisplayName": "Weather",
+  "Description": "Used to display detailed information about recent weather.",
+  "DesignVersion": "3.0.0",
+  "InheritStrategy": "",
+  "Fields": {
+    "Id": {
+      "Id": "dffb4efb7fd94a7d981be1f1d777f8cb",
+      "DisplayName": "Id",
+      "Description": "Data unique identifier.",
+      "Type": "Guid",
+      "DataType": "Guid",
+      "IsKey": true,
+      "DefaultValue": "NewGuid()",
+      "DefaultValueType": "Expression",
+      "IsAutoGenerateValue": true,
+      "Snippets": []
+    },
+    "City": {
+      "Id": "46123ceceaab4423825c304c62620467",
+      "DisplayName": "City",
+      "Type": "String",
+      "DataType": "String",
+      "IsRequired": true,
+      "DefaultValueType": "Value",
+      "MaxLength": 30,
+      "Snippets": []
+    },
+    "WeatherState": {
+      "Id": "a38b068622354ca3bc5f49e2afb0862b",
+      "DisplayName": "Weather Condition",
+      "Type": "Enum",
+      "DataType": "WeatherState",
+      "DefaultValueType": "Value",
+      "IsNullable": true,
+      "Snippets": []
+    },
+    "DateTime": {
+      "Id": "354025b068004665a9baf49ff07d7a26",
+      "DisplayName": "Date",
+      "Description": "Forecast date and time.",
+      "Type": "DateOnly",
+      "DataType": "DateOnly",
+      "DefaultValueType": "Value",
+      "Snippets": []
+    },
+    "TemperatureStatus": {
+      "Id": "df91e89d2da24eb588fef082ac6d5949",
+      "DisplayName": "Temperature State",
+      "Type": "Enum",
+      "DataType": "TemperatureState",
+      "DefaultValue": "TemperatureState.AboveZero",
+      "DefaultValueType": "Value",
+      "Snippets": []
+    },
+    "TemperatureC": {
+      "Id": "9c07e12d02d04c3896021eaf29bdbefb",
+      "DisplayName": "Temperature (Celsius)",
+      "Description": "Temperature information in degrees Celsius.",
+      "Type": "Double",
+      "DataType": "Double",
+      "IsRequired": true,
+      "DefaultValueType": "Value",
+      "Snippets": []
+    },
+    "Summary": {
+      "Id": "ab7fbaab1e38442cbede83eff8cf5ef9",
+      "DisplayName": "Summary",
+      "Description": "Sensory description of weather.",
+      "Type": "String",
+      "DataType": "String",
+      "DefaultValueType": "Value",
+      "IsNullable": true,
+      "Snippets": []
+    }
+  },
+  "Indexs": [],
+  "Snippets": [
+    {
+      "Category": "Code",
+      "Scope": "DalEntityConfiguration",
+      "Content": " //TODO:Initialization data\r\n this.SeedData(builder);",
+      "ArgumentType": "",
+      "Position": "EndOfMethod",
+      "Source": ""
+    },
+    {
+      "Category": "Code",
+      "Scope": "DalEntityConfiguration",
+      "Content": "private void SeedData(EntityTypeBuilder<WeatherForecast> builder)\r\n{\r\n    builder.HasData(\r\n        new WeatherForecast\r\n        {\r\n            City = \"Chicago\",\r\n            DateTime = DateOnly.FromDateTime(new DateTime(2024, 7, 2)),\r\n            TemperatureStatus = TemperatureState.AboveZero,\r\n            Summary = \"Comfortable\",\r\n            WeatherState = WeatherState.Sunny,\r\n            TemperatureC = 24\r\n         },\r\n         new WeatherForecast\r\n         {\r\n             City = \"Chicago\",\r\n             DateTime = DateOnly.FromDateTime(new DateTime(2024, 7, 10)),\r\n             TemperatureStatus = TemperatureState.AboveZero,\r\n             Summary = \"You need to bring an umbrella when going out\",\r\n             WeatherState = WeatherState.Rainy,\r\n             TemperatureC = 27\r\n         },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Detroit\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 2, 2)),\r\n              TemperatureStatus = TemperatureState.BelowZero,\r\n              Summary = \"Mostly Cloudy\",\r\n              WeatherState = WeatherState.Sunny,\r\n              TemperatureC = -24\r\n         },\r\n        new WeatherForecast\r\n        {\r\n              City = \"Detroit\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 1, 2)),\r\n              TemperatureStatus = TemperatureState.BelowZero,\r\n              Summary = \"Mostly Cloudy\",\r\n              WeatherState = WeatherState.Snowy,\r\n              TemperatureC = -30\r\n         },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Boston\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 5, 5)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Tornado, be careful when going out\",\r\n              WeatherState = WeatherState.Windy,\r\n              TemperatureC = 12\r\n          },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Boston\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2023, 11, 23)),\r\n              TemperatureStatus = TemperatureState.BelowZero,\r\n              Summary = \"Cold, keep warm\",\r\n              WeatherState = WeatherState.Windy,\r\n              TemperatureC = -26\r\n          },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Boston\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 6, 13)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Hot, be careful of heat stroke\",\r\n              WeatherState = WeatherState.Sunny,\r\n              TemperatureC = 32\r\n          },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Las Vegas\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 2, 8)),\r\n              TemperatureStatus = TemperatureState.BelowZero,\r\n              Summary = \"Dust, low visibility\",\r\n              WeatherState = WeatherState.Windy,\r\n              TemperatureC = -8\r\n          },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Las Vegas\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 5, 1)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Comfortable\",\r\n              WeatherState = WeatherState.Sunny,\r\n              TemperatureC = 18\r\n          },\r\n         new WeatherForecast\r\n         {\r\n              City = \"New York\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 2, 5)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Holiday, there will be a lot of traffic\",\r\n              WeatherState = WeatherState.Sunny,\r\n              TemperatureC = 15\r\n          },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Columbus\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 7, 5)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Hravy rain, try to avoid going out\",\r\n              WeatherState = WeatherState.Rainy,\r\n              TemperatureC = 20\r\n          },\r\n\t new WeatherForecast\r\n         {\r\n              City = \"Philadelphia\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 6, 12)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Extremely hot, prevent heat stroke\",\r\n              WeatherState = WeatherState.Sunny,\r\n              TemperatureC = 32\r\n          },\r\n\t new WeatherForecast\r\n         {\r\n              City = \"Philadelphia\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2023, 12, 12)),\r\n              TemperatureStatus = TemperatureState.BelowZero,\r\n              Summary = \"Moderate snow, be careful of freezing rain\",\r\n              WeatherState = WeatherState.Snowy,\r\n              TemperatureC = -10\r\n          },\r\n\t new WeatherForecast\r\n         {\r\n              City = \"Houston\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 3, 24)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"The temperature is gradually rising\",\r\n              WeatherState = WeatherState.Sunny,\r\n              TemperatureC = 18\r\n          },\r\n\t new WeatherForecast\r\n         {\r\n              City = \"Seattle\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 4, 17)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Summer begins\",\r\n              WeatherState = WeatherState.Sunny,\r\n              TemperatureC = 26\r\n          },\r\n\t new WeatherForecast\r\n         {\r\n              City = \"Burlington\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 6, 5)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Sunny, suitable for outdoor activities\",\r\n              WeatherState = WeatherState.Sunny,\r\n              TemperatureC = 20\r\n          },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Fargo\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 5, 8)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Light rain, be cafeful of slippery roads\",\r\n              WeatherState = WeatherState.Rainy,\r\n              TemperatureC = 19\r\n          },\r\n\t new WeatherForecast\r\n         {\r\n              City = \"New Orleans\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 1, 3)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"East wind\",\r\n              WeatherState = WeatherState.Windy,\r\n              TemperatureC = 10\r\n          },\r\n\t new WeatherForecast\r\n         {\r\n              City = \"New Orleans\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2023, 11, 23)),\r\n              TemperatureStatus = TemperatureState.BelowZero,\r\n              Summary = \"Below zero degrees, keep warm\",\r\n              WeatherState = WeatherState.Rainy,\r\n              TemperatureC = -2\r\n          },\r\n\t new WeatherForecast\r\n         {\r\n              City = \"Wichita\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 7, 13)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Hot, reduce outdoor activities\",\r\n              WeatherState = WeatherState.Sunny,\r\n              TemperatureC = 35\r\n          },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Denver\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 4, 23)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Thunderstorms\",\r\n              WeatherState = WeatherState.Rainy,\r\n              TemperatureC = 26\r\n          },\r\n\t new WeatherForecast\r\n         {\r\n              City = \"Denver\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2023, 8, 23)),\r\n              TemperatureStatus = TemperatureState.AboveZero,\r\n              Summary = \"Take precautions\",\r\n              WeatherState = WeatherState.Windy,\r\n              TemperatureC = 20\r\n          },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Boise\",\r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 1, 23)),\r\n              TemperatureStatus = TemperatureState.BelowZero,\r\n              Summary = \"Sunny, suitable for outdoor activities\",\r\n              WeatherState = WeatherState.Sunny,\r\n              TemperatureC = -34\r\n          },\r\n         new WeatherForecast\r\n         {\r\n              City = \"Boise\", \r\n              DateTime = DateOnly.FromDateTime(new DateTime(2024, 3, 2)),\r\n              TemperatureStatus = TemperatureState.BelowZero,\r\n              Summary = \"Pay attention to driving safety\",\r\n              WeatherState = WeatherState.Snowy,\r\n              TemperatureC = -18\r\n          }\r\n\r\n);\r\n}",
+      "ArgumentType": "",
+      "Position": "EndOfClass",
+      "Source": "",
+      "Order": 1
+    }
+  ],
+  "Filter": {
+    "Items": {
+      "TemperatureFilter": {
+        "Id": "f21a0208fc6c468eb55125b89ab000c7",
+        "DisplayName": "Temperature Filter",
+        "Description": "Temperature Filter",
+        "Parameters": {
+          "Temperature": {
+            "Id": "360de2e5c91b427a86e5def31c6a3def",
+            "Type": "Int32",
+            "DataType": "Int32",
+            "DisplayName": "Temperature (Celsius)",
+            "Description": "Query the weather whose temperature is greater than the current filter temperature (Celsius).",
+            "Snippets": []
+          }
+        },
+        "Sources": [
+          {
+            "Source": "WeatherForecast",
+            "Items": [
+              {
+                "Type": "Field",
+                "Field": "WeatherForecast.TemperatureC",
+                "Operation": "GTEQ",
+                "Parameter": "WeatherForecast.TemperatureFilter.Temperature",
+                "Items": []
+              }
+            ]
+          }
+        ],
+        "Snippets": []
+      },
+      "CityFilter": {
+        "Id": "5a98ab4022904867a2346c7b357eb527",
+        "DisplayName": "CityFilter",
+        "Parameters": {
+          "City": {
+            "Id": "3ffdc87370c14d13972e28e16d6dccb4",
+            "Type": "String",
+            "DataType": "String",
+            "DisplayName": "City",
+            "IsRequired": true,
+            "DefaultValueType": "Value",
+            "Snippets": []
+          },
+          "WeatherStatus": {
+            "Id": "78fc8e3c243e4fd493ea814273739184",
+            "Type": "Enum",
+            "DataType": "WeatherState",
+            "DisplayName": "Weather Condition",
+            "IsCollection": true,
+            "Snippets": []
+          }
+        },
+        "Sources": [
+          {
+            "Source": "WeatherForecast",
+            "Items": [
+              {
+                "Type": "Field",
+                "Field": "WeatherForecast.City",
+                "Operation": "EQ",
+                "Parameter": "WeatherForecast.CityFilter.City",
+                "Items": []
+              },
+              {
+                "Relation": "AND",
+                "Type": "Field",
+                "Field": "WeatherForecast.WeatherState",
+                "Operation": "IN",
+                "Parameter": "WeatherForecast.CityFilter.WeatherStatus",
+                "Items": []
+              }
+            ]
+          }
+        ],
+        "Snippets": []
+      },
+      "DateFilter": {
+        "Id": "bc88bf08fdd34b7d9dc882419b77fa8a",
+        "DisplayName": "DateFilter",
+        "Parameters": {
+          "Begindate": {
+            "Id": "00721603703e4d2c80bfd34671beaf0d",
+            "Type": "DateOnly",
+            "DataType": "DateOnly",
+            "DisplayName": "Begindate",
+            "DefaultValueType": "Value",
+            "Snippets": []
+          },
+          "Enddate": {
+            "Id": "85bf3f731c004f3283f5a43146b6a13c",
+            "Type": "DateOnly",
+            "DataType": "DateOnly",
+            "DisplayName": "Enddate",
+            "DefaultValueType": "Value",
+            "Snippets": []
+          }
+        },
+        "Sources": [
+          {
+            "Source": "WeatherForecast",
+            "Items": [
+              {
+                "Type": "Field",
+                "Field": "WeatherForecast.DateTime",
+                "Operation": "GTEQ",
+                "Parameter": "WeatherForecast.DateFilter.Begindate",
+                "Items": []
+              },
+              {
+                "Relation": "AND",
+                "Type": "Field",
+                "Field": "WeatherForecast.DateTime",
+                "Operation": "LTEQ",
+                "Parameter": "WeatherForecast.DateFilter.Enddate",
+                "Items": []
+              }
+            ]
+          }
+        ],
+        "Snippets": []
+      }
+    }
+  },
+  "Service": {
+    "IsGenerateBasic": true,
+    "Items": [
+      {
+        "Id": "5ae623bd9f434f7eaef6eb74c7acaf68",
+        "Name": "Get",
+        "Type": "Get",
+        "Description": "Get single data by filter",
+        "Category": "Override",
+        "Filter": "PrimaryKeyFilter",
+        "QuerySorts": [],
+        "Assigns": [
+          {
+            "DocumentSource": "WeatherForecast",
+            "Items": [
+              {
+                "Name": "TemperatureC",
+                "Value": "Abs(WeatherForecast.TemperatureC) ",
+                "ValueType": "Expression",
+                "Children": []
+              }
+            ]
+          }
+        ],
+        "ResultSorts": [],
+        "Api": {
+          "Id": "55c66003fba348c2b2a35cc6f0f43f7c",
+          "Name": "Get",
+          "AuthorizationStategy": "$ParentCategory",
+          "Description": "Get single data by filter",
+          "Parameters": [
+            {
+              "Name": "PrimaryKeyFilter",
+              "Form": "Route"
+            }
+          ],
+          "Snippets": []
+        },
+        "Snippets": []
+      },
+      {
+        "Id": "15c59b5431264ccf90525ad0bc13b830",
+        "Name": "GetList",
+        "Type": "GetList",
+        "Description": "Get list data without filter",
+        "Category": "Base",
+        "QuerySorts": [],
+        "Assigns": [],
+        "ResultSorts": [],
+        "Api": {
+          "Id": "bd0d689efa50457e85d40da38464a0e5",
+          "Name": "GetList",
+          "Description": "Get list data without filter",
+          "Parameters": [],
+          "Snippets": []
+        },
+        "Snippets": []
+      },
+      {
+        "Id": "0a997b0c33904392b773a15509193fb7",
+        "Name": "GetPage",
+        "Type": "GetPage",
+        "Description": "Get paged data without filter",
+        "Category": "Base",
+        "QuerySorts": [],
+        "Assigns": [],
+        "ResultSorts": [],
+        "Api": {
+          "Id": "b145424588c84ea58ca1cb50a0dc7ecd",
+          "Name": "GetPage",
+          "RouteTemplate": "GetPage",
+          "Description": "Get paged data without filter",
+          "Parameters": [],
+          "Snippets": []
+        },
+        "Snippets": []
+      },
+      {
+        "Id": "1e8af550f261462fb8a7fd11e858970e",
+        "Name": "Add",
+        "Type": "Add",
+        "Description": "Add single data",
+        "Category": "Override",
+        "QuerySorts": [],
+        "Assigns": [
+          {
+            "DocumentSource": "WeatherForecast",
+            "Items": [
+              {
+                "Name": "TemperatureC",
+                "Value": "If(WeatherForecast.TemperatureStatus == TemperatureState.AboveZero, WeatherForecast.TemperatureC,(-1)* WeatherForecast.TemperatureC) ",
+                "ValueType": "Expression",
+                "Children": []
+              }
+            ]
+          }
+        ],
+        "ResultSorts": [],
+        "Api": {
+          "Id": "cd267dc622de4744911d0b23e5e4a0cb",
+          "Name": "Add",
+          "AuthorizationStategy": "$ParentCategory",
+          "Method": "POST",
+          "Description": "Add single data",
+          "Parameters": [
+            {
+              "Name": "WeatherForecast",
+              "Type": "Entity",
+              "Form": "Body"
+            }
+          ],
+          "Snippets": []
+        },
+        "Snippets": []
+      },
+      {
+        "Id": "914585151f9648999ad176c1d18c937c",
+        "Name": "AddRange",
+        "Type": "AddRange",
+        "Description": "Add multiple data",
+        "Category": "Base",
+        "QuerySorts": [],
+        "Assigns": [],
+        "ResultSorts": [],
+        "Api": {
+          "Id": "9267646719a049c1a57e0ce4ecaa414b",
+          "Name": "AddRange",
+          "Method": "POST",
+          "RouteTemplate": "AddRange",
+          "Description": "Add multiple data",
+          "Parameters": [
+            {
+              "Name": "WeatherForecast",
+              "Type": "Entity",
+              "Form": "Body"
+            }
+          ],
+          "Snippets": []
+        },
+        "Snippets": []
+      },
+      {
+        "Id": "20e879b034634c08b42437ea572dadd3",
+        "Name": "Update",
+        "Type": "Update",
+        "Description": "Update single data",
+        "Category": "Override",
+        "QuerySorts": [],
+        "Assigns": [
+          {
+            "DocumentSource": "WeatherForecast",
+            "Items": [
+              {
+                "Name": "TemperatureC",
+                "Value": "If(WeatherForecast.TemperatureStatus == TemperatureState.AboveZero, WeatherForecast.TemperatureC,(-1)* WeatherForecast.TemperatureC) ",
+                "ValueType": "Expression",
+                "Children": []
+              }
+            ]
+          }
+        ],
+        "ResultSorts": [],
+        "Api": {
+          "Id": "4ef95d3d8e504bd9a41b23e053feac6a",
+          "Name": "Update",
+          "AuthorizationStategy": "$ParentCategory",
+          "Method": "PUT",
+          "Description": "Update single data",
+          "Parameters": [
+            {
+              "Name": "WeatherForecast",
+              "Type": "Entity",
+              "Form": "Body"
+            }
+          ],
+          "Snippets": []
+        },
+        "Snippets": []
+      },
+      {
+        "Id": "c31128bc72854eb580f8f3d2ab0a72b8",
+        "Name": "Delete",
+        "Type": "Delete",
+        "Description": "Delete single data",
+        "Category": "Base",
+        "Filter": "PrimaryKeyFilter",
+        "QuerySorts": [],
+        "Assigns": [],
+        "ResultSorts": [],
+        "Api": {
+          "Id": "2b5e5014a3054c7eb285ca409a81ab3b",
+          "Name": "Delete",
+          "Method": "DELETE",
+          "Description": "Delete single data",
+          "Parameters": [
+            {
+              "Name": "PrimaryKeyFilter",
+              "Form": "Route"
+            }
+          ],
+          "Snippets": []
+        },
+        "Snippets": []
+      },
+      {
+        "Id": "4ef39560a54740d793436ca701e23191",
+        "Name": "GetPageByFilter",
+        "Type": "GetPage",
+        "Description": "Get paged data by filter",
+        "Filter": "TemperatureFilter",
+        "QuerySorts": [],
+        "Assigns": [],
+        "ResultSorts": [],
+        "Api": {
+          "Id": "d5a8422da5cc4968a8547346d8223887",
+          "Name": "GetPageByFilter",
+          "RouteTemplate": "GetPageByFilter",
+          "Description": "Get paged data by filter",
+          "Parameters": [
+            {
+              "Name": "TemperatureFilter"
+            }
+          ],
+          "Snippets": []
+        },
+        "Snippets": []
+      },
+      {
+        "Id": "516cb2f87bbd473d8ecd66cd7fe36410",
+        "Name": "GetPageByCityFilter",
+        "Type": "GetPage",
+        "Description": "Get paged data by cityfilter",
+        "Filter": "CityFilter",
+        "QuerySorts": [],
+        "Assigns": [
+          {
+            "DocumentSource": "WeatherForecast",
+            "Items": [
+              {
+                "Name": "TemperatureC",
+                "Value": "Abs(WeatherForecast.TemperatureC) ",
+                "ValueType": "Expression",
+                "Children": []
+              }
+            ]
+          }
+        ],
+        "ResultSorts": [],
+        "Api": {
+          "Id": "c23274cf04954a9cad1260a7d4de746b",
+          "Name": "GetPageByCityFilter",
+          "AuthorizationStategy": "$ParentCategory",
+          "RouteTemplate": "GetPageByCityFilter",
+          "Description": "Get paged data by cityfilter",
+          "Parameters": [
+            {
+              "Name": "CityFilter"
+            }
+          ],
+          "Snippets": []
+        },
+        "Snippets": []
+      },
+      {
+        "Id": "c518c088cc5d4ef09639a0ffd49d7dcf",
+        "Name": "GetPageByDateFilter",
+        "Type": "GetPage",
+        "Description": "Get paged data by datefilter",
+        "Filter": "DateFilter",
+        "QuerySorts": [
+          {
+            "DocumentSource": "WeatherForecast",
+            "Items": [
+              {
+                "Type": "Expression",
+                "Expression": "Length(WeatherForecast.City) "
+              },
+              {
+                "Field": "WeatherForecast.City"
+              }
+            ]
+          }
+        ],
+        "Assigns": [],
+        "ResultSorts": [],
+        "Api": {
+          "Id": "0dcdc4b419a944baa8d5e64dc3f5f71f",
+          "Name": "GetPageByDateFilter",
+          "AuthorizationStategy": "$ParentCategory",
+          "RouteTemplate": "GetPageByDateFilter",
+          "Description": "Get paged data by datefilter",
+          "Parameters": [
+            {
+              "Name": "DateFilter"
+            }
+          ],
+          "Snippets": []
+        },
+        "Snippets": []
+      }
+    ]
+  },
+  "References": {
+    "WeatherState": "..\\Enums\\WeatherState.sdn",
+    "TemperatureState": "..\\Enums\\TemperatureState.sdn"
+  }
+}

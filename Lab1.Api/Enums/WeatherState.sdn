@@ -1,0 +1,41 @@
+{
+  "Id": "baa1324a9bfd4be4961c049ee6cba026",
+  "Type": "Enum",
+  "Version": 1,
+  "DisplayName": "WeatherState",
+  "Description": "WeatherState",
+  "DesignVersion": "3.0.0",
+  "Fields": {
+    "Sunny": {
+      "Id": "a6ebf961b28940c483cc1c52ea855bac",
+      "Value": "0",
+      "DisplayName": "Sunny",
+      "Snippets": []
+    },
+    "Cloudy": {
+      "Id": "957f510801d844e382eca5f60d2653ad",
+      "Value": "1",
+      "DisplayName": "Cloudy",
+      "Snippets": []
+    },
+    "Rainy": {
+      "Id": "37f7933b276c47fc8d7247337435465a",
+      "Value": "2",
+      "DisplayName": "Rainy",
+      "Snippets": []
+    },
+    "Windy": {
+      "Id": "68dc83bcb6744aa2ba34a9f13266ce9f",
+      "Value": "3",
+      "DisplayName": "Windy",
+      "Snippets": []
+    },
+    "Snowy": {
+      "Id": "24375afbcaad45cb9c70d2cbdc6ff6bd",
+      "Value": "4",
+      "DisplayName": "Snowy",
+      "Snippets": []
+    }
+  },
+  "Snippets": []
+}

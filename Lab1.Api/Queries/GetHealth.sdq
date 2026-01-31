@@ -1,0 +1,68 @@
+{
+  "id": "2d1035a81efa4dcf878a6393abac183d",
+  "widget": "sdq",
+  "version": 0,
+  "props": {
+    "name": "GetHealth",
+    "displayname": "GetHealth",
+    "description": "GetHealth",
+    "controllerRoute": "api/[controller]",
+    "authorizationStategy": "$ParentCategory",
+    "sources": [
+      {
+        "alias": "Health",
+        "pointX": 0,
+        "pointY": 0,
+        "isExpanded": true
+      }
+    ]
+  },
+  "children": [
+    {
+      "id": "8de605881f2e1f350",
+      "widget": "field",
+      "props": {
+        "name": "status",
+        "value": "$(Expression)Health.status",
+        "displayName": "status",
+        "isNullable": true,
+        "dataType": "String"
+      }
+    },
+    {
+      "id": "8de6058ec4becc251",
+      "widget": "field",
+      "props": {
+        "name": "server",
+        "value": "$(Expression)Health.server ",
+        "displayName": "server",
+        "isNullable": true,
+        "dataType": "String"
+      }
+    },
+    {
+      "id": "8de6059094330a852",
+      "widget": "field",
+      "props": {
+        "name": "time",
+        "value": "$(Expression)Health.time \r\n",
+        "displayName": "time",
+        "isNullable": true,
+        "dataType": "DateTime"
+      }
+    },
+    {
+      "id": "8de60593bbb5cd653",
+      "widget": "field",
+      "props": {
+        "name": "id",
+        "value": "$(Expression)Health.Id ",
+        "displayName": "id",
+        "dataType": "Int32"
+      }
+    }
+  ],
+  "references": {
+    "Health": "..\\Entities\\Health.sde"
+  }
+}

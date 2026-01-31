@@ -1,0 +1,144 @@
+{
+  "id": "8238201857624d5385ab7c539887da69",
+  "widget": "sdq",
+  "version": 0,
+  "props": {
+    "name": "TemperatureStatics",
+    "displayname": "TemperatureStatics",
+    "description": "TemperatureStatics",
+    "controllerRoute": "api/[controller]",
+    "authorizationStategy": "$ParentCategory",
+    "sources": [
+      {
+        "alias": "WeatherForecast",
+        "pointX": 0,
+        "pointY": 0,
+        "isExpanded": true
+      }
+    ]
+  },
+  "children": [
+    {
+      "id": "9c977390cd2448969666bbeb4339079a",
+      "widget": "field",
+      "props": {
+        "name": "MaxTem",
+        "value": "$(Expression)Max(WeatherForecast.TemperatureC) ",
+        "displayName": "Maximum Temperature",
+        "dataType": "Double"
+      }
+    },
+    {
+      "id": "576e666715f8495cb4216ac20bb291b4",
+      "widget": "field",
+      "props": {
+        "name": "MinTem",
+        "value": "$(Expression)Min(WeatherForecast.TemperatureC) ",
+        "displayName": "Minimum Temperature",
+        "dataType": "Double"
+      }
+    },
+    {
+      "id": "fee5137fdda74ddf81f13682f56cf5f6",
+      "widget": "field",
+      "props": {
+        "name": "AvgTem",
+        "value": "$(Expression)Round(Average(WeatherForecast.TemperatureC),2) ",
+        "displayName": "Average Temperature",
+        "dataType": "Double"
+      }
+    },
+    {
+      "id": "3ab05beafc3549049b34f7326bcca55d",
+      "widget": "field",
+      "props": {
+        "name": "WeatherCount",
+        "value": "$(Expression)Count(WeatherForecast) ",
+        "displayName": "Weather Count",
+        "dataType": "Int32"
+      }
+    }
+  ],
+  "filters": [
+    {
+      "id": "12658b4f88c246ae9116600749e254c5",
+      "widget": "filter",
+      "props": {
+        "name": "CityFilter",
+        "parameters": [
+          {
+            "id": "4627e868fd864fd18de1121bafae48a5",
+            "name": "City",
+            "dataType": "String",
+            "isNullable": true,
+            "displayName": "City"
+          },
+          {
+            "id": "0f912a6225af44aea71e48a8fa59dd27",
+            "name": "WeatherStatus",
+            "dataType": "WeatherState",
+            "isNullable": true,
+            "displayName": "WeatherStatus",
+            "isCollection": true
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "232aba2f90a74527808fa64cd9ea118a",
+          "expression": "$(Field)WeatherForecast.City",
+          "parameter": "TemperatureStatics.CityFilter.City",
+          "relation": "None",
+          "operation": "EQ",
+          "type": "Field",
+          "scopes": []
+        },
+        {
+          "id": "c2ac01e43a144abe9453d96154b87667",
+          "expression": "$(Field)WeatherForecast.WeatherState",
+          "parameter": "TemperatureStatics.CityFilter.WeatherStatus",
+          "relation": "And",
+          "operation": "IN",
+          "type": "Field",
+          "scopes": []
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "8ae9ddb6b8ea437daa5acb0762f97e9e",
+      "widget": "service",
+      "props": {
+        "name": "GetByCityFilter",
+        "isEnableApi": true,
+        "description": "Get single data by cityfilter",
+        "parameters": [
+          {
+            "name": "TemperatureStatics.CityFilter",
+            "type": "Filter",
+            "from": "Query"
+          }
+        ],
+        "resultSorts": [
+          {
+            "source": "$(Document)TemperatureStatics"
+          }
+        ],
+        "sourceSorts": [
+          {
+            "source": "TemperatureStatics"
+          }
+        ],
+        "api": {
+          "name": "GetByCityFilter",
+          "method": "GET"
+        }
+      }
+    }
+  ],
+  "references": {
+    "WeatherForecast": "..\\Entities\\WeatherForecast.sde",
+    "WeatherState": "..\\Enums\\WeatherState.sdn"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "ORMVersion": "EFCore8",
+  "FrameworkVersion": "Net8",
+  "IsOverride": true,
+  "ChangeTrackingStrategy": "",
+  "Templates": [
+    "EFCore",
+    "CompositeQuery",
+    "Vue"
+  ],
+  "Projects": {
+    "Lab1.Api": {
+      "IsSolutionFolder": true,
+      "TargetDirectory": "..\\SourceCode",
+      "Targets": {
+        "Common": {
+          "ProjectName": "Lab1.Api.Common",
+          "RelativeDirectory": "..\\SourceCode\\Lab1.Api.Common",
+          "RootNamespace": "Lab1.Api.Common",
+          "Items": {
+            "CommonLinq": {
+              "RelativeDirectory": "Linq"
+            },
+            "CommonSecurity": {
+              "RelativeDirectory": "Security"
+            },
+            "CommonRepository": {
+              "RelativeDirectory": "Repository"
+            },
+            "CommonSerialNumber": {
+              "RelativeDirectory": "SerialNumber"
+            },
+            "CommonJsonConverter": {
+              "RelativeDirectory": "Converters"
+            },
+            "CommonBuiltInStruct": {
+              "RelativeDirectory": "."
+            }
+          }
+        },
+        "Contract": {
+          "ProjectName": "Lab1.Api.Contracts",
+          "RelativeDirectory": "..\\SourceCode\\Lab1.Api.Contracts",
+          "RootNamespace": "Lab1.Api.Contracts",
+          "Items": {
+            "ContractEnum": {
+              "RelativeDirectory": "Enums"
+            },
+            "ContractEntity": {
+              "RelativeDirectory": "Entities"
+            },
+            "ContractModel": {
+              "RelativeDirectory": "Models"
+            },
+            "ContractFilter": {
+              "RelativeDirectory": "Filters"
+            },
+            "ContractServiceInterface": {
+              "RelativeDirectory": "."
+            }
+          }
+        },
+        "Dal": {
+          "ProjectName": "Lab1.Api.Dal",
+          "RelativeDirectory": "..\\SourceCode\\Lab1.Api.Dal",
+          "RootNamespace": "Lab1.Api.Dal",
+          "Items": {
+            "DalDataContext": {
+              "RelativeDirectory": "."
+            },
+            "DalEntityConfiguration": {
+              "RelativeDirectory": "Configurations"
+            },
+            "DalValueConverter": {
+              "RelativeDirectory": "Converters"
+            },
+            "DalValueComparer": {
+              "RelativeDirectory": "Comparers"
+            },
+            "DalRepository": {
+              "RelativeDirectory": "Repository"
+            },
+            "DalSerialNumberGenerator": {
+              "RelativeDirectory": "."
+            },
+            "DalInjectionExtensions": {
+              "RelativeDirectory": "."
+            }
+          }
+        },
+        "Service": {
+          "ProjectName": "Lab1.Api.Services",
+          "RelativeDirectory": "..\\SourceCode\\Lab1.Api.Services",
+          "RootNamespace": "Lab1.Api.Services",
+          "Items": {
+            "ServiceImplementation": {
+              "RelativeDirectory": "Impl"
+            },
+            "ServiceInjectionExtensions": {
+              "RelativeDirectory": "."
+            }
+          }
+        },
+        "Controller": {
+          "ProjectName": "Lab1.Api.Controllers",
+          "RelativeDirectory": "..\\SourceCode\\Lab1.Api.Controllers",
+          "RootNamespace": "Lab1.Api.Controllers",
+          "Items": {
+            "ControllerController": {
+              "RelativeDirectory": "Controllers"
+            },
+            "ControllerValidation": {
+              "RelativeDirectory": "Validation"
+            }
+          }
+        },
+        "API": {
+          "ProjectName": "Lab1.Api.WebApi",
+          "RelativeDirectory": "..\\SourceCode\\Lab1.Api.WebApi",
+          "RootNamespace": "Lab1.Api.WebApi",
+          "Items": {
+            "APIProgram": {
+              "RelativeDirectory": "."
+            }
+          }
+        },
+        "Vue": {
+          "ProjectName": "Lab1.Api.Vue",
+          "RelativeDirectory": "..\\SourceCode\\Lab1.Api.Vue",
+          "RootNamespace": "Lab1.Api.Vue",
+          "Items": {
+            "VueApi": {
+              "RelativeDirectory": "src\\service"
+            },
+            "VueEnum": {
+              "RelativeDirectory": "src\\enums"
+            },
+            "VueRouter": {
+              "RelativeDirectory": "src\\router"
+            },
+            "VueView": {
+              "RelativeDirectory": "src\\views"
+            },
+            "VueLocales": {
+              "RelativeDirectory": "src\\locales"
+            }
+          }
+        }
+      }
+    }
+  },
+  "DbContextConnection": {
+    "DatabaseType": "Sqlite",
+    "ConnectionName": "data.db",
+    "ConnectionString": "eyJCb2R5IjoiVnRqTGdBTURzTXd6TE5vTU5pOEFwXHUwMDJCTFx1MDAyQm5RVlpFcFJLZjM4elg1ZGdLNmc9IiwiSGVhZGVyIjp7IlRpbWVzdGFtcCI6MTc2OTgxOTgxNiwiU2lnbmF0dXJlIjoiNEZDNjlERkI4NjI2QzEzNzI3MDJEM0E3QzZDRjA0NTAifX0="
+  },
+  "IdentityConnection": {
+    "DatabaseType": "Sqlite",
+    "ConnectionName": "data.db",
+    "ConnectionString": "eyJCb2R5IjoiVnRqTGdBTURzTXd6TE5vTU5pOEFwXHUwMDJCTFx1MDAyQm5RVlpFcFJLZjM4elg1ZGdLNmc9IiwiSGVhZGVyIjp7IlRpbWVzdGFtcCI6MTc2OTgxOTgxNiwiU2lnbmF0dXJlIjoiNEZDNjlERkI4NjI2QzEzNzI3MDJEM0E3QzZDRjA0NTAifX0="
+  }
+}

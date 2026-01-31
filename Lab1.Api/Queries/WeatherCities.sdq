@@ -1,0 +1,74 @@
+{
+  "id": "219d19e229c54cb18a52694a6ccde632",
+  "widget": "sdq",
+  "version": 0,
+  "props": {
+    "name": "Cities",
+    "displayname": "Cities",
+    "description": "Cities",
+    "controllerRoute": "api/[controller]",
+    "authorizationStategy": "$ParentCategory",
+    "sources": [
+      {
+        "alias": "WeatherForecast",
+        "pointX": 0,
+        "pointY": 0,
+        "isExpanded": true
+      }
+    ]
+  },
+  "children": [
+    {
+      "id": "8dca67ff35a0f4221",
+      "widget": "field",
+      "props": {
+        "name": "City",
+        "value": "$(Field)WeatherForecast.City",
+        "displayName": "City",
+        "dataType": "String"
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "8dca68005bf1ea727",
+      "widget": "service",
+      "props": {
+        "name": "GetListByNoFilter",
+        "isEnableApi": true,
+        "description": "Get list data without filter",
+        "isResultDistinct": true,
+        "isResultCollection": true,
+        "resultSorts": [
+          {
+            "source": "$(Document)Cities"
+          }
+        ],
+        "sourceSorts": [
+          {
+            "source": "Cities"
+          }
+        ],
+        "api": {
+          "name": "GetListByNoFilter",
+          "method": "GET",
+          "authorizationStategy": "$ParentCategory"
+        },
+        "snippets": [
+          {
+            "category": "Code",
+            "scope": "ServiceImplementation",
+            "content": "result = result.OrderBy(x => x.City.Length).ThenBy(x=>x.City);\r\n",
+            "argumentType": "",
+            "position": "EndOfMethod",
+            "source": "",
+            "order": 0
+          }
+        ]
+      }
+    }
+  ],
+  "references": {
+    "WeatherForecast": "..\\Entities\\WeatherForecast.sde"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "Id": "9ca5836b64a44779bf502b6bb22b569b",
+  "Type": "Entity",
+  "Version": 1,
+  "DisplayName": "Health",
+  "Description": "Health",
+  "DesignVersion": "3.0.0",
+  "Fields": {
+    "Id": {
+      "Id": "082b47907c5e436c9d8f5526144a5272",
+      "DisplayName": "Id",
+      "Description": "Data unique identifier.",
+      "Type": "Int32",
+      "DataType": "Int32",
+      "IsKey": true,
+      "DefaultValueType": "Value",
+      "IsAutoGenerateValue": true,
+      "Snippets": []
+    },
+    "status": {
+      "Id": "b24dd6844c6044af8649937a984e0746",
+      "DisplayName": "status",
+      "Type": "String",
+      "DataType": "String",
+      "DefaultValueType": "Value",
+      "IsNullable": true,
+      "Snippets": []
+    },
+    "server": {
+      "Id": "0d0c2f8ec2d745a28ef7b0a66299dd0c",
+      "DisplayName": "server",
+      "Type": "String",
+      "DataType": "String",
+      "DefaultValueType": "Value",
+      "IsNullable": true,
+      "Snippets": []
+    },
+    "time": {
+      "Id": "fd0d371bae6746759f2b95816cbc0bff",
+      "DisplayName": "time",
+      "Type": "DateTime",
+      "DataType": "DateTime",
+      "DefaultValueType": "Value",
+      "IsNullable": true,
+      "Snippets": []
+    }
+  },
+  "Indexs": [],
+  "Snippets": [],
+  "Filter": {
+    "Items": {}
+  },
+  "Service": {
+    "Items": []
+  },
+  "References": {}
+}

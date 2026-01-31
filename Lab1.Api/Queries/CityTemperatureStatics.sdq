@@ -1,0 +1,156 @@
+{
+  "id": "5324cb167ade49f99e9ed9c58675210a",
+  "widget": "sdq",
+  "version": 0,
+  "props": {
+    "name": "CityTemperatureStatics",
+    "displayname": "CityTemperatureStatics",
+    "description": "CityTemperatureStatics",
+    "controllerRoute": "api/[controller]",
+    "authorizationStategy": "$ParentCategory",
+    "sources": [
+      {
+        "alias": "WeatherForecast",
+        "pointX": 0,
+        "pointY": 0,
+        "isExpanded": true
+      }
+    ],
+    "groups": [
+      {
+        "name": "WeatherForecastCity",
+        "expression": "$(Field)WeatherForecast.City"
+      }
+    ]
+  },
+  "children": [
+    {
+      "id": "group_field_id_WeatherForecastCity",
+      "widget": "field",
+      "props": {
+        "name": "WeatherForecastCity",
+        "value": "$(Field)CityTemperatureStatics.Group.Key.WeatherForecastCity",
+        "displayName": "WeatherForecastCity",
+        "dataType": "String"
+      }
+    },
+    {
+      "id": "e3b749b3d2e544bd9f5a0c8e6c74b7a4",
+      "widget": "field",
+      "props": {
+        "name": "AvgTemperature",
+        "value": "$(Expression)Round(Average(CityTemperatureStatics.Group.WeatherForecast.TemperatureC),2) ",
+        "displayName": "Average Temperature",
+        "dataType": "Double"
+      }
+    },
+    {
+      "id": "36195d557162416f9f0f25c471d676e4",
+      "widget": "field",
+      "props": {
+        "name": "MaxTemperature",
+        "value": "$(Expression)Max(CityTemperatureStatics.Group.WeatherForecast.TemperatureC) ",
+        "displayName": "Max Temperature",
+        "dataType": "Double"
+      }
+    },
+    {
+      "id": "dc7addc236b14b9ca96f559295d33afa",
+      "widget": "field",
+      "props": {
+        "name": "MinTemperature",
+        "value": "$(Expression)Min(CityTemperatureStatics.Group.WeatherForecast.TemperatureC) ",
+        "displayName": "Min Temperature",
+        "dataType": "Double"
+      }
+    }
+  ],
+  "filters": [
+    {
+      "id": "05fd5543043a41eb808d2989456a7a4e",
+      "widget": "filter",
+      "props": {
+        "name": "DateFilter",
+        "parameters": [
+          {
+            "id": "d0e02268f789425aac8c4d7cf808f651",
+            "name": "BeginDate",
+            "dataType": "DateOnly",
+            "isNullable": true,
+            "displayName": "BeginDate"
+          },
+          {
+            "id": "541074a72db243749010ab1d83afcdd8",
+            "name": "EndDate",
+            "dataType": "DateOnly",
+            "isNullable": true,
+            "displayName": "EndDate"
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "df2e6e3def3341aea429f31f765410ba",
+          "expression": "$(Field)WeatherForecast.DateTime",
+          "parameter": "CityTemperatureStatics.DateFilter.BeginDate",
+          "relation": "None",
+          "operation": "GTEQ",
+          "type": "Field",
+          "scopes": []
+        },
+        {
+          "id": "f820717073284c2eafbfd3d1cfffbab1",
+          "expression": "$(Field)WeatherForecast.DateTime",
+          "parameter": "CityTemperatureStatics.DateFilter.EndDate",
+          "relation": "And",
+          "operation": "LTEQ",
+          "type": "Field",
+          "scopes": []
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "39b96a6c4436470c994ccc062bbc85a3",
+      "widget": "service",
+      "props": {
+        "name": "GetListByDateFilter",
+        "isEnableApi": true,
+        "description": "Get list data by datefilter",
+        "isResultCollection": true,
+        "parameters": [
+          {
+            "name": "CityTemperatureStatics.DateFilter",
+            "type": "Filter",
+            "from": "Query"
+          }
+        ],
+        "resultSorts": [
+          {
+            "source": "$(Document)CityTemperatureStatics",
+            "items": [
+              {
+                "direction": "ASC",
+                "expression": "$(Expression)Length(CityTemperatureStatics.WeatherForecastCity) "
+              }
+            ]
+          }
+        ],
+        "sourceSorts": [
+          {
+            "source": "CityTemperatureStatics"
+          }
+        ],
+        "api": {
+          "name": "GetListByDateFilter",
+          "method": "GET",
+          "authorizationStategy": "$ParentCategory"
+        }
+      }
+    }
+  ],
+  "references": {
+    "WeatherForecast": "..\\Entities\\WeatherForecast.sde"
+  }
+}
